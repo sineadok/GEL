@@ -1,0 +1,24 @@
+#in the terminal
+cd ~/gel_data_resources/software_catalogues/R_catalogue
+
+# check to see where the package is
+./query_catalogue.sh name_of_package
+
+# this makes it so R will look for for packages in just personal libary but also in the GEL installed library
+.libPaths(c(.libPaths(), "/tools/aws-workspace-apps/ce/R/4.0.2"))
+
+#set up a directory for personal R packages in the terminal
+cd /path/to/personal_folder
+mkdir Rpackages
+
+#loading and installing packages from bioconductor and CRAN
+#CRAN
+install.packages("ggplot2", lib="/path/to/personal_folder/Rpackages")
+library("ggplot2", lib.loc="/path/to/personal_folder/Rpackages")
+
+#BioConductor
+install.packages("BiocManager", lib="/path/to/personal_folder/Rpackages")
+library(BiocManager, lib.loc="/path/to/personal_folder/Rpackages")
+BiocManager::install("GenomicFeatures", lib="/path/to/personal_folder/Rpackages")
+library(GenomicFeatures, lib.loc="/path/to/personal_folder/Rpackages")
+#more info can be found: https://re-docs.genomicsengland.co.uk/r_packages/ 
